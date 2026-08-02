@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Your Little Tulip Shop! 🌷✨</title>
+    <meta name="description" content="A cute 2D pixel art tulip picking and bouquet crafting game made with love for your 20th Birthday!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Particle Overlay for Confetti, Hearts, and Sparkles -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Floating Audio Control -->
+    <div class="audio-control">
+        <button id="soundToggleBtn" class="pixel-btn icon-btn" title="Toggle Sound">
+            <span id="soundIcon">🔊</span> <span id="soundLabel">Sound ON</span>
+        </button>
+    </div>
+
+    <div class="game-container">
+        <!-- SCENE 1: Welcome & Shop Front -->
+        <section id="scene-welcome" class="scene active-scene">
+            <div class="shop-header">
+                <div class="pixel-banner">
+                    <span class="sparkle-icon">✨</span>
+                    <h1 class="pixel-title">Welcome to your little tulip shop!</h1>
+                    <span class="sparkle-icon">✨</span>
+                </div>
+                <p class="pastel-subtitle">A cozy place made just for you 🌷</p>
+            </div>
+
+            <!-- Cozy Shop Window Illustration / Canvas -->
+            <div class="shop-illustration">
+                <div class="pixel-awning"></div>
+                <div class="shop-window">
+                    <canvas id="shopFrontCanvas" width="360" height="240"></canvas>
+                </div>
+                <div class="flower-pots-front">
+                    <div class="mini-pot pink-pot">🌷</div>
+                    <div class="mini-pot yellow-pot">🌷</div>
+                    <div class="mini-pot purple-pot">🌷</div>
+                </div>
+            </div>
+
+            <button id="enterShopBtn" class="pixel-btn primary-btn pulse-btn">
+                <span>Enter Shop 💖</span>
+            </button>
+        </section>
+
+        <!-- MODAL 1: Initial Prompt Modal -->
+        <div id="welcomeModal" class="modal-overlay hidden">
+            <div class="pixel-modal">
+                <div class="modal-header">
+                    <span class="modal-icon">🌸</span>
+                    <h2>Special Delivery!</h2>
+                    <button id="closeModalBtn" class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="pixel-character">
+                        <canvas id="shopkeeperCanvas" width="80" height="80"></canvas>
+                    </div>
+                    <p class="modal-text">Hello sweetie! Today is your special day. Please <strong>pick your flowers</strong> to create a custom birthday bouquet!</p>
+                </div>
+                <div class="modal-footer">
+                    <button id="startPickingBtn" class="pixel-btn primary-btn glow-btn">
+                        Pick Your Flowers 🌷
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCENE 2: The Tulip Picking Counter -->
+        <section id="scene-picking" class="scene hidden">
+            <div class="picking-header">
+                <h2 class="pixel-subtitle">Pick 12 Tulips of Your Favorite Colors! 🎨</h2>
+                
+                <div class="counter-badge">
+                    <span class="basket-icon">🧺</span>
+                    <span id="pickedCount">0</span> / 12 Tulips Picked
+                </div>
+            </div>
+
+            <!-- Visual Basket Display -->
+            <div class="basket-preview-box">
+                <div class="basket-title">Your Basket</div>
+                <div id="basketSlots" class="basket-slots">
+                    <!-- 12 slots rendered via JS -->
+                </div>
+            </div>
+
+            <!-- Flower Stand Palette -->
+            <div class="tulip-counter-stand">
+                <div class="wooden-shelf-label">✨ Tap a tulip bucket to pick a flower:</div>
+                <div id="tulipBuckets" class="buckets-grid">
+                    <!-- Populated dynamically with JavaScript -->
+                </div>
+            </div>
+
+            <div class="picking-actions">
+                <button id="undoBtn" class="pixel-btn secondary-btn" disabled>Undo Last</button>
+                <button id="resetBtn" class="pixel-btn danger-btn" disabled>Reset Basket</button>
+                <button id="finishPickingBtn" class="pixel-btn primary-btn pulse-btn" disabled>
+                    Wrap My Bouquet! Ribbon 🎀
+                </button>
+            </div>
+        </section>
+
+        <!-- SCENE 3: Bouquet Wrapping Station -->
+        <section id="scene-wrapping" class="scene hidden">
+            <div class="scene-header">
+                <h2 class="pixel-title">Arrange & Wrap Your Bouquet! 🎁</h2>
+                <p class="pastel-subtitle">Choose wrapping paper & ribbon styling</p>
+            </div>
+
+            <div class="wrapping-workspace">
+                <!-- Live Bouquet Canvas Preview -->
+                <div class="bouquet-preview-card">
+                    <canvas id="bouquetCanvas" width="340" height="380"></canvas>
+                </div>
+
+                <!-- Customization Options -->
+                <div class="customization-panel">
+                    <div class="custom-group">
+                        <label class="group-title">1. Wrapping Paper Style:</label>
+                        <div class="options-grid" id="wrapperOptions">
+                            <button class="option-btn active" data-wrap="craft">
+                                <span class="swatch craft-swatch"></span> Vintage Craft
+                            </button>
+                            <button class="option-btn" data-wrap="pink">
+                                <span class="swatch pink-swatch"></span> Soft Pink
+                            </button>
+                            <button class="option-btn" data-wrap="lavender">
+                                <span class="swatch lavender-swatch"></span> Pastel Lavender
+                            </button>
+                            <button class="option-btn" data-wrap="mint">
+                                <span class="swatch mint-swatch"></span> Sage Mint
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="custom-group">
+                        <label class="group-title">2. Ribbon Bow:</label>
+                        <div class="options-grid" id="ribbonOptions">
+                            <button class="option-btn active" data-ribbon="gold">
+                                <span class="swatch gold-swatch"></span> Golden Satin
+                            </button>
+                            <button class="option-btn" data-ribbon="white">
+                                <span class="swatch white-swatch"></span> Pure Silk White
+                            </button>
+                            <button class="option-btn" data-ribbon="red">
+                                <span class="swatch red-swatch"></span> Romantic Red
+                            </button>
+                            <button class="option-btn" data-ribbon="blue">
+                                <span class="swatch blue-swatch"></span> Sky Blue
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="custom-group">
+                        <label class="group-title">3. Card Message:</label>
+                        <input type="text" id="cardTagInput" class="pixel-input" value="Happy 20th Birthday! 💕" maxlength="30" placeholder="Custom message...">
+                    </div>
+
+                    <button id="presentBouquetBtn" class="pixel-btn primary-btn pulse-btn large-btn">
+                        Present Bouquet! 💐✨
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCENE 4: Birthday Celebration & Presentation -->
+        <section id="scene-birthday" class="scene hidden">
+            <div class="celebration-header">
+                <div class="birthday-banner">
+                    <span class="banner-star">⭐</span>
+                    <h1 class="birthday-title animate-glow">HAPPY 20th BIRTHDAY!</h1>
+                    <span class="banner-star">⭐</span>
+                </div>
+                <p class="birthday-sub">Here is your custom handcrafted tulip bouquet 🌷✨</p>
+            </div>
+
+            <!-- Grand Bouquet Display -->
+            <div class="grand-display-container">
+                <div class="spotlight-glow"></div>
+                <div class="final-bouquet-box">
+                    <canvas id="finalBouquetCanvas" width="380" height="420"></canvas>
+                </div>
+            </div>
+
+            <!-- Interactive Envelope / Birthday Letter -->
+            <div class="birthday-card-section">
+                <button id="openLetterBtn" class="pixel-btn letter-btn pulse-btn">
+                    ✉️ Open Birthday Card 💌
+                </button>
+            </div>
+
+            <div class="celebration-actions">
+                <button id="remakeBtn" class="pixel-btn secondary-btn">
+                    🔄 Pick New Tulips
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- MODAL 2: Birthday Letter Card Modal -->
+    <div id="letterModal" class="modal-overlay hidden">
+        <div class="pixel-modal letter-modal">
+            <div class="modal-header">
+                <span class="modal-icon">💌</span>
+                <h2>A Special Birthday Message</h2>
+                <button id="closeLetterBtn" class="close-btn">&times;</button>
+            </div>
+            <div class="letter-body">
+                <div class="letter-decor top-decor">🌸 ✨ 🎂 ✨ 🌸</div>
+                <h3 class="letter-heading">Happy 20th Birthday, My Love!</h3>
+                <p class="letter-paragraph">
+                    Welcome to your 20s! I created this little tulip shop just for you to brighten your day and celebrate your milestone birthday.
+                </p>
+                <p class="letter-paragraph">
+                    Just like each tulip you chose today, you bring so much unique beauty, warmth, and joy into my life every single day.
+                </p>
+                <p class="letter-paragraph">
+                    May your 20th year be filled with endless smiles, sweet memories, and all the love in the world! 🌷💖✨
+                </p>
+                <div class="letter-decor bottom-decor"> Forever Yours 💕 </div>
+            </div>
+            <div class="modal-footer">
+                <button id="closeLetterModalBtn" class="pixel-btn primary-btn">
+                    Close Card 💖
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

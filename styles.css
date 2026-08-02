@@ -1,0 +1,740 @@
+/* ==========================================================================
+   2D PIXEL ART TULIP SHOP & BIRTHDAY GAME STYLES
+   ========================================================================== */
+
+:root {
+    /* Pastel Design Tokens */
+    --bg-main: #fff5f7;
+    --bg-card: #fffcf8;
+    --text-primary: #4a332f;
+    --text-muted: #8d6e67;
+    
+    /* Pastel Colors */
+    --pink-pastel: #ffb5c2;
+    --pink-dark: #f08097;
+    --yellow-pastel: #ffe599;
+    --yellow-dark: #e8c458;
+    --purple-pastel: #d7bce8;
+    --purple-dark: #b18bd3;
+    --mint-pastel: #b8ebd0;
+    --mint-dark: #7fc8a3;
+    --peach-pastel: #ffcca7;
+    --peach-dark: #f2a474;
+    --blue-pastel: #b5d8f7;
+    --blue-dark: #7cb3e0;
+    --white-pastel: #ffffff;
+
+    /* Pixel Border & Shadow Colors */
+    --pixel-border: #4a3427;
+    --pixel-shadow: #2b1c15;
+    --wood-light: #e6b88a;
+    --wood-dark: #9c6644;
+}
+
+/* Global Reset & Retro Font Setup */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body {
+    font-family: 'Fredoka', 'VT323', sans-serif;
+    background-color: var(--bg-main);
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 181, 194, 0.3) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(184, 235, 208, 0.3) 0%, transparent 20%),
+        linear-gradient(135deg, #fff5f7 0%, #f7efff 100%);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 15px;
+    position: relative;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* Canvas Particle Overlay */
+#particleCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 99;
+}
+
+/* Audio Control Button */
+.audio-control {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 100;
+}
+
+/* Game Main Container Box */
+.game-container {
+    background-color: var(--bg-card);
+    border: 4px solid var(--pixel-border);
+    box-shadow: 6px 6px 0px var(--pixel-shadow);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 680px;
+    min-height: 520px;
+    padding: 24px;
+    position: relative;
+    z-index: 10;
+    transition: all 0.3s ease;
+}
+
+/* Scene Container Management */
+.scene {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+.scene.hidden {
+    display: none !important;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Typography & Pixel Headings */
+.pixel-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 1.15rem;
+    color: #e65c7b;
+    text-shadow: 2px 2px 0px var(--pixel-border);
+    line-height: 1.5;
+    margin-bottom: 6px;
+}
+
+.pixel-subtitle {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #4a3427;
+    margin-bottom: 12px;
+}
+
+.pastel-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.pixel-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #ffe6ed;
+    border: 3px solid var(--pixel-border);
+    padding: 10px 16px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    box-shadow: 3px 3px 0px var(--pixel-border);
+}
+
+/* SCENE 1: Welcome & Shop Front */
+.shop-illustration {
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.pixel-awning {
+    width: 380px;
+    max-width: 100%;
+    height: 24px;
+    background: repeating-linear-gradient(
+        90deg,
+        #ff9ebb,
+        #ff9ebb 20px,
+        #ffffff 20px,
+        #ffffff 40px
+    );
+    border: 3px solid var(--pixel-border);
+    border-radius: 8px 8px 0 0;
+    box-shadow: 0 3px 0 var(--pixel-border);
+    z-index: 2;
+}
+
+.shop-window {
+    background-color: #d8f3dc;
+    border: 3px solid var(--pixel-border);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 4px 4px 0px rgba(74, 52, 39, 0.15);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.flower-pots-front {
+    display: flex;
+    gap: 16px;
+    margin-top: -12px;
+    z-index: 3;
+}
+
+.mini-pot {
+    background: var(--wood-light);
+    border: 2px solid var(--pixel-border);
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 1.2rem;
+    box-shadow: 2px 2px 0px var(--pixel-border);
+    animation: gentleFloat 3s infinite ease-in-out alternate;
+}
+
+.pink-pot { animation-delay: 0s; }
+.yellow-pot { animation-delay: 0.5s; }
+.purple-pot { animation-delay: 1s; }
+
+@keyframes gentleFloat {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-4px); }
+}
+
+/* Pixel Buttons System */
+.pixel-btn {
+    font-family: 'Fredoka', 'Press Start 2P', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    padding: 12px 24px;
+    border: 3px solid var(--pixel-border);
+    border-radius: 12px;
+    box-shadow: 4px 4px 0px var(--pixel-border);
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    outline: none;
+}
+
+.pixel-btn:hover:not(:disabled) {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--pixel-border);
+}
+
+.pixel-btn:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px var(--pixel-border);
+}
+
+.pixel-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    box-shadow: 2px 2px 0px var(--pixel-border);
+}
+
+.primary-btn {
+    background-color: var(--pink-pastel);
+    color: #5c1d2e;
+}
+
+.primary-btn:hover:not(:disabled) {
+    background-color: #ff9ebb;
+}
+
+.secondary-btn {
+    background-color: var(--blue-pastel);
+    color: #1e4566;
+}
+
+.danger-btn {
+    background-color: #ffb4a2;
+    color: #6d2319;
+}
+
+.icon-btn {
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    background-color: #fff;
+}
+
+.pulse-btn {
+    animation: btnPulse 2s infinite ease-in-out;
+}
+
+@keyframes btnPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+}
+
+/* SCENE 2: The Tulip Picking Counter */
+.picking-header {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.counter-badge {
+    background-color: var(--yellow-pastel);
+    border: 3px solid var(--pixel-border);
+    box-shadow: 3px 3px 0px var(--pixel-border);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #57400e;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.basket-preview-box {
+    background-color: #fff3e4;
+    border: 3px solid var(--pixel-border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    width: 100%;
+    margin-bottom: 16px;
+    box-shadow: 3px 3px 0px rgba(74, 52, 39, 0.1);
+}
+
+.basket-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.basket-slots {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+}
+
+@media (max-width: 480px) {
+    .basket-slots {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.basket-slot {
+    width: 100%;
+    aspect-ratio: 1;
+    background: #ffffff;
+    border: 2px dashed #d8c3b0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    transition: all 0.2s ease;
+}
+
+.basket-slot.filled {
+    border: 2px solid var(--pixel-border);
+    background-color: #fff8f0;
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.4); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Tulip Counter Stand & Buckets */
+.tulip-counter-stand {
+    background-color: var(--wood-light);
+    border: 3px solid var(--pixel-border);
+    box-shadow: 4px 4px 0px var(--pixel-border);
+    border-radius: 14px;
+    padding: 14px;
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.wooden-shelf-label {
+    font-weight: 700;
+    font-size: 1rem;
+    color: #4a3427;
+    margin-bottom: 12px;
+}
+
+.buckets-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+@media (max-width: 520px) {
+    .buckets-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.tulip-bucket-card {
+    background-color: #ffffff;
+    border: 3px solid var(--pixel-border);
+    border-radius: 12px;
+    padding: 10px 6px;
+    cursor: pointer;
+    box-shadow: 3px 3px 0px var(--pixel-border);
+    transition: transform 0.15s ease, background-color 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.tulip-bucket-card:hover {
+    transform: translateY(-4px);
+    background-color: #fff9f4;
+}
+
+.tulip-bucket-card:active {
+    transform: translateY(1px);
+}
+
+.bucket-tulip-canvas {
+    image-rendering: pixelated;
+}
+
+.bucket-name {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.picking-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+}
+
+/* SCENE 3: Bouquet Wrapping Station */
+.wrapping-workspace {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: 100%;
+    align-items: center;
+    margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+    .wrapping-workspace {
+        grid-template-columns: 1fr;
+    }
+}
+
+.bouquet-preview-card {
+    background-color: #ffffff;
+    border: 3px solid var(--pixel-border);
+    box-shadow: 4px 4px 0px var(--pixel-border);
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.customization-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-align: left;
+}
+
+.custom-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.group-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.option-btn {
+    background-color: #fff;
+    border: 2px solid var(--pixel-border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.15s ease;
+}
+
+.option-btn.active {
+    background-color: #ffe6ed;
+    border-color: #e65c7b;
+    box-shadow: 2px 2px 0px var(--pixel-border);
+}
+
+.swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 1px solid var(--pixel-border);
+    display: inline-block;
+}
+
+.craft-swatch { background-color: #d4a373; }
+.pink-swatch { background-color: var(--pink-pastel); }
+.lavender-swatch { background-color: var(--purple-pastel); }
+.mint-swatch { background-color: var(--mint-pastel); }
+
+.gold-swatch { background-color: var(--yellow-pastel); }
+.white-swatch { background-color: #ffffff; }
+.red-swatch { background-color: var(--pink-dark); }
+.blue-swatch { background-color: var(--blue-pastel); }
+
+.pixel-input {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.95rem;
+    padding: 10px 12px;
+    border: 2px solid var(--pixel-border);
+    border-radius: 8px;
+    outline: none;
+    width: 100%;
+}
+
+.pixel-input:focus {
+    border-color: #e65c7b;
+    box-shadow: 0 0 0 2px rgba(230, 92, 123, 0.2);
+}
+
+/* SCENE 4: Birthday Celebration & Presentation */
+.celebration-header {
+    margin-bottom: 12px;
+}
+
+.birthday-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #ffe6ed;
+    border: 4px solid var(--pixel-border);
+    box-shadow: 4px 4px 0px var(--pixel-border);
+    padding: 12px 20px;
+    border-radius: 16px;
+    margin-bottom: 8px;
+}
+
+.birthday-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 1.1rem;
+    color: #e65c7b;
+    text-shadow: 2px 2px 0px var(--pixel-border);
+}
+
+@media (max-width: 480px) {
+    .birthday-title {
+        font-size: 0.85rem;
+    }
+}
+
+.birthday-sub {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.grand-display-container {
+    position: relative;
+    margin: 10px 0 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.spotlight-glow {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(255, 230, 237, 0.9) 0%, rgba(255, 255, 255, 0) 70%);
+    border-radius: 50%;
+    z-index: 1;
+    animation: spotlightPulse 3s infinite ease-in-out alternate;
+}
+
+@keyframes spotlightPulse {
+    0% { transform: scale(0.95); opacity: 0.7; }
+    100% { transform: scale(1.1); opacity: 1; }
+}
+
+.final-bouquet-box {
+    position: relative;
+    z-index: 2;
+    background: #ffffff;
+    border: 4px solid var(--pixel-border);
+    box-shadow: 6px 6px 0px var(--pixel-border);
+    border-radius: 16px;
+    padding: 12px;
+}
+
+.birthday-card-section {
+    margin-bottom: 16px;
+}
+
+.letter-btn {
+    background-color: var(--yellow-pastel);
+    color: #57400e;
+    font-size: 1.1rem;
+    padding: 14px 28px;
+}
+
+/* Modals System */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(43, 28, 21, 0.6);
+    backdrop-filter: blur(3px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    padding: 15px;
+}
+
+.modal-overlay.hidden {
+    display: none !important;
+}
+
+.pixel-modal {
+    background-color: var(--bg-card);
+    border: 4px solid var(--pixel-border);
+    box-shadow: 8px 8px 0px var(--pixel-shadow);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 460px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    animation: modalPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes modalPop {
+    0% { transform: scale(0.7); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #f0e0d6;
+    padding-bottom: 10px;
+}
+
+.modal-header h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.3rem;
+    color: var(--text-primary);
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.modal-body {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.modal-text {
+    font-size: 1.05rem;
+    line-height: 1.4;
+    color: var(--text-primary);
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    border-top: 2px solid #f0e0d6;
+    padding-top: 12px;
+}
+
+/* Letter Modal Specifics */
+.letter-modal {
+    max-width: 520px;
+    background-color: #fffdfa;
+    border-color: var(--pixel-border);
+}
+
+.letter-body {
+    background: #fff8f0;
+    border: 2px dashed #e8d0c0;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+}
+
+.letter-decor {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    margin: 6px 0;
+}
+
+.letter-heading {
+    font-size: 1.4rem;
+    color: #e65c7b;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.letter-paragraph {
+    font-size: 1.05rem;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    color: #4a3427;
+}
+
+.bottom-decor {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #e65c7b;
+    margin-top: 12px;
+}
